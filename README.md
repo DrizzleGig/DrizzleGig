@@ -1,66 +1,65 @@
 # 你好，我是 DrizzleGig（细雨歌）👋
 
-DSH（[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)）插件作者，正在做 **DSH-novel** 系列：一套给长篇小说与同人创作用的 AI 写作工具。
+DSH（[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)）插件作者，现在主要在做 **agent-beat** 和 **Magua** 两个项目。
 
-「AI 能不能写」，并且它能不能在几十万字里记住该记住的、尊重已经定下的设定、写出作者想要的风格，并在关键处让作者拍板。**AI 可以承担更多工作，但故事的方向、取舍与最终判断，应该始终掌握在作者手中。**
-
-> Hi, I'm DrizzleGig, a DSH (DeepSeek Harness) plugin author building **DSH-novel** — a set of tools for long-form fiction with AI. About whether AI can write and more about whether it can stay coherent across a very long story, respect what's already established, write in the voice the author wants, and let the author make the calls that matter. AI can do more of the work; the story should still belong to the person who imagines it.
+> Hi, I'm DrizzleGig, a DSH (DeepSeek Harness) plugin author. I'm currently building **agent-beat** and **Magua** — a local decision ledger and pre-write checks for AI agents, and a desktop novel-writing agent. In both, I care about the same thing: AI can do more of the work, but the choices that matter should stay with the person making them.
 
 ---
 
-## 在做的事
+## 🧭 agent-beat — 关键决定有迹可循
 
-**DSH-novel · 15 个已发布插件**。不用一次全装：先选主工作台，再按当前卡点补一个。完整分工与组合建议见 **[DSH 小说插件怎么选](https://drizzlegig.github.io/dsh-novel-kit/)**。
+[![npm](https://img.shields.io/npm/v/agent-beat)](https://www.npmjs.com/package/agent-beat) · [GitHub](https://github.com/DrizzleGig/agent-beat) · MIT
 
-### 先选主工作台
+[agent-beat](https://github.com/DrizzleGig/agent-beat) 是一个给 AI Agent 用的本地决策账本：把会改变结果的选择——问题、备选方案、推荐、证据和实际结果——记下来。之后可以沿着一个文件或一条事实追回到当初的决定，改选，再沿新的分支继续。
 
-| 插件 | 管什么 | 一句话 | 版本 |
-|:--|:--|:--|:--|
-| 📚 **[kit](https://github.com/DrizzleGig/dsh-novel-kit)** | 长篇工作台 | 章节计划、作者拍板、章节记忆、文风与同人 canon 收进一个入口，写前装配资料，写后可恢复地落账。 | [![npm](https://img.shields.io/npm/v/dsh-novel-kit)](https://www.npmjs.com/package/dsh-novel-kit) |
-| 🧭 **拍板 · [beat](https://github.com/DrizzleGig/dsh-novel-beat)** | 剧情决策 | 故事由你决定。掌控剧情走向，让每个选择有迹可循。 | [![npm](https://img.shields.io/npm/v/dsh-novel-beat)](https://www.npmjs.com/package/dsh-novel-beat) |
-| 🎬 **[conductor](https://github.com/DrizzleGig/dsh-novel-conductor)** | 一章 runbook | 先拍板、再写、后核对收据；只排这一章先做什么、后做什么，不写正文。 | [![npm](https://img.shields.io/npm/v/dsh-novel-conductor)](https://www.npmjs.com/package/dsh-novel-conductor) |
+- **决策有账本** — 决策、依据、产物和审计事件保存在本地 `.agent-beat/ledger.json`。
+- **人来拍板** — Agent 只能提出选项、转达草稿；确认与授权由人来做。可以用 CLI、MCP（10 个 `beat_*` 工具）、本地面板，或者 DSH 右侧边栏的决策树。
+- **写入前检查** — 在 DSH、Claude Code、Codex 里，受支持的文件改动会先经过写前检查；`critical` / `every` 模式下，对不上已批准差异、也不是窄范围格式调整的写入会暂停并等待审阅。
+- **本地、开源** — 核心无运行时依赖、无遥测、无网络请求。
 
-### 写前资料与 canon
+`npm install -g agent-beat` · [README](https://github.com/DrizzleGig/agent-beat#readme) · [Releases](https://github.com/DrizzleGig/agent-beat/releases)
 
-| 插件 | 管什么 | 一句话 | 版本 |
-|:--|:--|:--|:--|
-| 📖 **同人 · [fanfic](https://github.com/DrizzleGig/dsh-novel-fanfic)** | 原著 canon | 原著有据可查，本作设定由你决定。允许有意识地二创，并检查设定冲突。 | [![npm](https://img.shields.io/npm/v/dsh-novel-fanfic)](https://www.npmjs.com/package/dsh-novel-fanfic) |
-| 🎮 **[game](https://github.com/DrizzleGig/dsh-novel-game)** | 游戏剧情 | 把本地合法游戏副本里玩家可见的剧情、文本和设定，整理成可浏览、可检索、可摘录的 canon。 | [![npm](https://img.shields.io/npm/v/dsh-novel-game)](https://www.npmjs.com/package/dsh-novel-game) |
-| 🌟 **[idole](https://github.com/DrizzleGig/dsh-novel-idole)** | 明星 / CP 二创 | 把喜欢的明星、CP 和同人灵感，整理成有出处的素材、时间线、CP 档案、同人雷达与写前简报。 | [![npm](https://img.shields.io/npm/v/dsh-novel-idole)](https://www.npmjs.com/package/dsh-novel-idole) |
-| 🎨 **[image](https://github.com/DrizzleGig/dsh-novel-image)** | 视觉设定 | 从正文抽取有原文依据的人物与场景设定，编译生图提示词；导入首稿还能读图回改。 | [![npm](https://img.shields.io/npm/v/dsh-novel-image)](https://www.npmjs.com/package/dsh-novel-image) |
-| 🔎 **[free](https://github.com/DrizzleGig/dsh-novel-free)** | 找书 / 链接 | 汇总公开小说入口，按平台去重、过滤死链；只整理链接，不抓正文。 | [![npm](https://img.shields.io/npm/v/dsh-novel-free)](https://www.npmjs.com/package/dsh-novel-free) |
+## 📖 Magua — 小说创作 Agent 桌面端
 
-### 设定与人物
+**Magua（麻瓜）** 是一款以 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 为源码底座、独立构建的**小说创作 Agent 桌面端**。从界面、交互到领域能力，都围绕长篇小说、同人、角色对话与创造四种创作方式重做。
 
-| 插件 | 管什么 | 一句话 | 版本 |
-|:--|:--|:--|:--|
-| 👤 **[persona](https://github.com/DrizzleGig/dsh-novel-persona)** | 人设圣经 | 把人设做成全书最高约束，304 个内置标签、人设驱动写法库，让角色从头立到尾。 | [![npm](https://img.shields.io/npm/v/dsh-novel-persona)](https://www.npmjs.com/package/dsh-novel-persona) |
-| 💬 **[character](https://github.com/DrizzleGig/dsh-novel-character)** | 角色对话 | 把角色叫出来聊：带着原文记忆、口吻与知识边界。 | [![npm](https://img.shields.io/npm/v/dsh-novel-character)](https://www.npmjs.com/package/dsh-novel-character) |
+「AI 能不能写」，并且它能不能在几十万字里记住该记住的、尊重已经定下的设定、写出作者想要的风格，并在关键处让作者拍板。**AI 可以承担更多工作，但故事的方向、取舍与最终判断，应该始终掌握在作者手中。**
 
-### 连载中的连贯
+| 模式 | 做什么 |
+|:--|:--|
+| 📖 **长篇小说** | 续写本章、推演剧情、查伏笔、核人设；候选稿和原文对照，采纳前确认，改稿可回退。 |
+| 🪶 **同人小说** | 原著只读、分支有版本；把原著依据、人物约束与「按原作调整 / 有意偏离」的决定留在手边。 |
+| 🎭 **角色对话** | 角色舞台、名册、场景与关系记忆；角色带着自己的口吻与知识边界与你对话。 |
+| 🛠️ **创造模式** | 做自己的 Skill / 插件工程：编辑文件与离线样本、校验并定位问题、查看差异，再走安装与版本回滚。 |
 
-| 插件 | 管什么 | 一句话 | 版本 |
-|:--|:--|:--|:--|
-| 🌫️ **褪色 · [fade](https://github.com/DrizzleGig/dsh-novel-fade)** | 长篇记忆 | 让 AI 像人一样记忆长篇故事，减少上下文消耗，不让记忆负担拖累创作。 | [![npm](https://img.shields.io/npm/v/dsh-novel-fade)](https://www.npmjs.com/package/dsh-novel-fade) |
-| 🖋️ **风格 · [voice](https://github.com/DrizzleGig/dsh-novel-voice)** | 写作风格 | 导入喜欢的作品和自己的创作，学习、融合并持续完善你喜欢的独特风格。 | [![npm](https://img.shields.io/npm/v/dsh-novel-voice)](https://www.npmjs.com/package/dsh-novel-voice) |
-| ✒️ **[punctuation](https://github.com/DrizzleGig/dsh-novel-punctuation)** | 标点指纹 | 从你喜欢的小说和作品中学习标点习惯；写前给简报，写后检查全文，只改标点、不改字词。 | [![npm](https://img.shields.io/npm/v/dsh-novel-punctuation)](https://www.npmjs.com/package/dsh-novel-punctuation) |
+设计上，四种模式各自拥有独立的会话、资料与工作区；作者能看清正在和谁协作、围绕哪本书或哪段关系，哪些交给 Agent、哪些仍由自己决定。
 
-### 成稿与反馈
+**状态：正在开发中，尚未公开发布。**
 
-| 插件 | 管什么 | 一句话 | 版本 |
-|:--|:--|:--|:--|
-| 📝 **[comment](https://github.com/DrizzleGig/dsh-novel-comment)** | AI 读者 | 让 AI 读者按标签找书、给章节打 1–5 星、写章评段评，沉淀口味档案与修改依据。 | [![npm](https://img.shields.io/npm/v/dsh-novel-comment)](https://www.npmjs.com/package/dsh-novel-comment) |
-| 🔞 **[adult](https://github.com/DrizzleGig/dsh-novel-adult)** | 成人向模式 | 面向成熟题材的长篇写作：四档强度、作者确认、严格 18+ 边界；默认关闭。 | [![npm](https://img.shields.io/npm/v/dsh-novel-adult)](https://www.npmjs.com/package/dsh-novel-adult) |
+## 之前：DSH-novel
 
-全部 15 个包都在 npm：`npm i dsh-novel-<name>`，或在 DSH 的「插件 → 插件市场」搜索包名。
+在 Magua 之前，我在 DeepSeek Harness 上做了 **DSH-novel** 系列：**15 个已发布在 npm 的小说插件**，覆盖从找资料、设定人物，到连载中的决策、记忆、文风，再到成稿与读者反馈。可以只装一个，也可以按创作阶段组合——详见[选型页](https://drizzlegig.github.io/dsh-novel-kit/)。
 
-## 也在做
+<details>
+<summary><b>15 个插件一览</b></summary>
 
-**[agent-beat](https://github.com/DrizzleGig/agent-beat)** · `0.8.0` — 把「拍板」带到 AI Agent 的工作里：本地决策记录、人工审阅、可回退与改选，以及带风险判断的写入前检查。支持 CLI、MCP、DSH 侧栏决策树，以及 Claude Code / Codex 的写入检查。MIT 开源。
+- 📚 **[kit](https://github.com/DrizzleGig/dsh-novel-kit)** — 独立的长篇小说工作台：章节计划、作者拍板、章节记忆、文风与同人 canon，写后可恢复地落账。
+- 🧭 **拍板 · [beat](https://github.com/DrizzleGig/dsh-novel-beat)** — 剧情决策闸门：按章预览改动影响，安全回退；不写正文。
+- 🎬 **[conductor](https://github.com/DrizzleGig/dsh-novel-conductor)** — 一章的 runbook：先拍板、再写、后核对收据。
+- 🌫️ **褪色 · [fade](https://github.com/DrizzleGig/dsh-novel-fade)** — 长篇有损记忆：近章清晰、旧事淡化、关键契约不丢。
+- 🖋️ **风格 · [voice](https://github.com/DrizzleGig/dsh-novel-voice)** — 文风档案：导入样本，写前简报，写后把 AI 味定位到句子。
+- 🪶 **同人 · [fanfic](https://github.com/DrizzleGig/dsh-novel-fanfic)** — 原著 canon 资料库：人物关系、剧情经历、世界规则与 OOC 检查。
+- 👤 **[persona](https://github.com/DrizzleGig/dsh-novel-persona)** — 人设圣经、全书最高约束与人设驱动写法库。
+- 💬 **[character](https://github.com/DrizzleGig/dsh-novel-character)** — 角色卡与角色对话：带着原文记忆、口吻与知识边界。
+- ✒️ **[punctuation](https://github.com/DrizzleGig/dsh-novel-punctuation)** — 标点指纹：写前给简报，写后检查全文，只改标点、不改字词。
+- 🌟 **[idole](https://github.com/DrizzleGig/dsh-novel-idole)** — 明星 / CP 二创资料：素材、时间线、CP 档案、同人雷达与写前简报。
+- 🎨 **[image](https://github.com/DrizzleGig/dsh-novel-image)** — 视觉设定：从正文抽取人物与场景设定，编译生图提示词，导入首稿还能读图回改。
+- 🎮 **[game](https://github.com/DrizzleGig/dsh-novel-game)** — 游戏剧情 canon：把本地合法游戏副本里玩家可见的剧情、文本和设定整理成可查资料。
+- 🔎 **[free](https://github.com/DrizzleGig/dsh-novel-free)** — 找书 / 链接整理：汇总公开小说入口，按平台去重、过滤死链；只整理链接，不抓正文。
+- 📝 **[comment](https://github.com/DrizzleGig/dsh-novel-comment)** — AI 读者：按标签找书，给章节打 1–5 星、写章评段评，形成口味档案。
+- 🔞 **[adult](https://github.com/DrizzleGig/dsh-novel-adult)** — 成人向长篇写作模式：四档强度、作者确认、严格 18+ 边界；默认关闭。
 
-## 现在 / 下一步
-
-15 个 `dsh-novel-*` 插件都已发布在 npm；最近在开源 [agent-beat](https://github.com/DrizzleGig/agent-beat)，也在继续打磨 DSH-novel 的创作体验：让各个阶段的能力更好地一起工作。如果你对某个环节有想法，欢迎来 Issues 告诉我。
+</details>
 
 ## 工具箱
 
@@ -68,6 +67,6 @@ DSH（[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)）插�
 
 ## 联系
 
-各仓库的 Issues 都开着（[beat](https://github.com/DrizzleGig/dsh-novel-beat) 还有 Discussions），欢迎反馈问题、提出建议，也欢迎交流 AI 写作、长篇小说创作与插件开发。
+各仓库的 Issues 都开着（[dsh-novel-beat](https://github.com/DrizzleGig/dsh-novel-beat) 还有 Discussions），欢迎反馈问题、提出建议，也欢迎交流 AI Agent、AI 写作与长篇小说创作。
 
 Asia/Beijing · 中文 / English
