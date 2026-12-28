@@ -1,10 +1,10 @@
 # 细雨歌 · DrizzleGig
 
-我给写小说的人做[麻瓜](https://github.com/DrizzleGig/magua-desktop)和 [15 款 DSH 插件](https://drizzlegig.github.io/dsh-novel-kit/)，也给用 AI 写代码的人做[选模、分工和改动追溯工具](#agent-tools)。
+我给写小说的人做[麻瓜](https://github.com/DrizzleGig/magua-desktop)和 [15 款 DSH 插件](https://drizzlegig.github.io/dsh-novel-kit/)，也给用 AI 写代码的人做[选模、分工和改动追溯工具](#user-content-agent-tools)。
 
-I build open-source tools for [fiction and character chat](https://github.com/DrizzleGig/magua-desktop#readme) and for [working with AI coding agents](#agent-tools).
+I build open-source tools for [fiction and character chat](https://github.com/DrizzleGig/magua-desktop#readme) and for [working with AI coding agents](#user-content-agent-tools).
 
-**[下载麻瓜](https://github.com/DrizzleGig/magua-desktop/releases/latest)** · [按用途选插件](#dsh-plugins) · [npm](https://www.npmjs.com/~drizzlegig) · [给麻瓜提个愿望](https://github.com/DrizzleGig/magua-market/issues/new?template=wish.yml)
+**[下载麻瓜](https://github.com/DrizzleGig/magua-desktop/releases/latest)** · [按用途选插件](#user-content-dsh-plugins) · [npm](https://www.npmjs.com/~drizzlegig) · [给麻瓜提个愿望](https://github.com/DrizzleGig/magua-market/issues/new?template=wish.yml)
 
 ## 麻瓜 Magua
 
@@ -22,15 +22,18 @@ I build open-source tools for [fiction and character chat](https://github.com/Dr
 
 ## Agent 开发工具
 
-假设你要让 Agent 重写文件导出功能，下面三个问题可以分别交给一款工具。
+重写文件导出功能时，我会先问三个问题。这三款工具都能单独用。
 
-**用哪个模型合适？** [agent-model-advisor](https://github.com/DrizzleGig/agent-model-advisor)　[离线体验](https://github.com/DrizzleGig/agent-model-advisor/releases/latest) · [npm](https://www.npmjs.com/package/agent-model-advisor)<br>
+**用哪个模型合适？**<br>
+[agent-model-advisor](https://github.com/DrizzleGig/agent-model-advisor) · [离线页](https://github.com/DrizzleGig/agent-model-advisor/releases/latest) · [npm](https://www.npmjs.com/package/agent-model-advisor)<br>
 在本地比较 Codex 和 Claude Code 的模型、思考档位与预计用量。工具只给建议，由你决定是否发送任务。
 
-**谁改代码，谁写测试？** [agent-rolecast](https://github.com/DrizzleGig/agent-rolecast)　[下载](https://github.com/DrizzleGig/agent-rolecast/releases/latest) · [npm](https://www.npmjs.com/package/agent-rolecast)<br>
+**谁改代码，谁写测试？**<br>
+[agent-rolecast](https://github.com/DrizzleGig/agent-rolecast) · [下载](https://github.com/DrizzleGig/agent-rolecast/releases/latest) · [npm](https://www.npmjs.com/package/agent-rolecast)<br>
 把实现和测试拆开，逐项核对 Codex 或 DSH 能读写哪些文件。确认后单独启动，返工时可以逐块比较和采纳。
 
-**为什么还保留旧格式？** [agent-beat](https://github.com/DrizzleGig/agent-beat)　[快速上手](https://github.com/DrizzleGig/agent-beat#try-it) · [npm](https://www.npmjs.com/package/agent-beat)<br>
+**为什么还保留旧格式？**<br>
+[agent-beat](https://github.com/DrizzleGig/agent-beat) · [快速上手](https://github.com/DrizzleGig/agent-beat#try-it) · [npm](https://www.npmjs.com/package/agent-beat)<br>
 从改过的文件查到当时的选择和依据，也可以换个方案再比较。支持 CLI、MCP 和部分编辑操作的写入前检查。
 
 <a id="dsh-plugins"></a>
